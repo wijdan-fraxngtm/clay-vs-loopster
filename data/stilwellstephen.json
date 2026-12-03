@@ -1,0 +1,43 @@
+{
+  "fixes": [
+    {
+      "fact_ids": [
+        "F7"
+      ],
+      "how_loopster_handles_it": "Loopster has an MCP and an API, so Claude Code, Codex or any HTTP client can use it to run workflows programmatically.",
+      "their_problem": "He is interested in building workflows he can own, version-control, customize, and execute programmatically rather than spending hours configuring tables."
+    },
+    {
+      "fact_ids": [
+        "F2",
+        "F3"
+      ],
+      "how_loopster_handles_it": "Contact data from Loopster's own 750M+ contact, 75M+ company database is included free on every plan, and when its data has nothing, a 50+ vendor waterfall runs at vendor cost with no markup, or with your own API keys at no charge.",
+      "their_problem": "He expects downward pressure on enrichment costs and sees cost sensitivity as especially important in the SMB market he is curious about."
+    },
+    {
+      "fact_ids": [
+        "F4",
+        "F5"
+      ],
+      "how_loopster_handles_it": "Paid lookups draw from a dollar wallet that doesn't expire, and each lookup shows its price before it runs with each cell showing its cost and vendor.",
+      "their_problem": "He wants pricing and workflow execution he can predict and control as an independent GTM engineer."
+    }
+  ],
+  "headline": "Stephen: Exploring Alternatives Beyond Clay for GTM Engineering",
+  "next_step": "Want to run one of your real lists through Loopster to see the actual costs and vendor hits for yourself?",
+  "pain_type": "looking_for_alternative",
+  "scenario_label": "Example list of 1,000 rows. Change it with the slider.",
+  "scenario_rows": 1000,
+  "their_context": "Stephen has spent considerable time working with Clay and Apollo.io, and is now experimenting with Deepline through Codex to build reusable, code-first GTM workflows.",
+  "their_numbers": [],
+  "their_quote": "excited about the alternatives entering this market",
+  "tradeoff": {
+    "fact_id": "F9",
+    "text": "One tradeoff: paid emails Loopster finds are added to its shared database."
+  },
+  "first_name": "Stephen Stilwell",
+  "company": "Safelite",
+  "sender": "Wijdan Timoor",
+  "date": "2026-12-03"
+}
