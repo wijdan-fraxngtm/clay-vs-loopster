@@ -1,0 +1,53 @@
+{
+  "fixes": [
+    {
+      "fact_ids": [
+        "F3",
+        "F4"
+      ],
+      "how_loopster_handles_it": "Paid lookups draw from a dollar wallet instead of credits, funds don't expire, and when you bring your own API keys there is no charge at all.",
+      "their_problem": "You can literally burn through your monthly credits with one table just by executing actions, even though you bring your own keys."
+    },
+    {
+      "fact_ids": [
+        "F1",
+        "F5"
+      ],
+      "how_loopster_handles_it": "Flat monthly plans (Launch $179, Scale $449, Unlimited $1,299) give a predictable bill, and every lookup shows its price before it runs so there are no surprises.",
+      "their_problem": "Clay chose a pricing path that doesn't work out for power users without spending a fortune."
+    },
+    {
+      "fact_ids": [
+        "F2",
+        "F3"
+      ],
+      "how_loopster_handles_it": "Loopster's own database of 750M+ contacts and 75M+ companies is checked first on every lookup and included free on every plan, with a 50+ vendor waterfall only running at vendor cost when needed.",
+      "their_problem": "They are looking for a predictable bill while running real throughput every month."
+    }
+  ],
+  "headline": "Clay Expert Cancels Plan: Power User Credit Burn",
+  "next_step": "Want to run one of your real lists through Loopster to see the actual numbers for your own workflow?",
+  "pain_type": "actions_cost",
+  "scenario_label": "Example list of 1,000 rows. Change it with the slider.",
+  "scenario_rows": 1000,
+  "their_context": "David was one of the first 8 Clay experts worldwide and has used Clay since its early days, but found that over the past 1.5 years Clay's pricing path made it hard for power users to avoid spending a fortune, especially since you can burn through monthly credits with one table just by executing actions, even when bringing your own keys.",
+  "their_numbers": [
+    {
+      "value": "8",
+      "what_it_is": "one of the first 8 Clay experts worldwide"
+    },
+    {
+      "value": "1 ½ years",
+      "what_it_is": "time period over which Clay's pricing stopped working for power users"
+    }
+  ],
+  "their_quote": "we're canceling our plan",
+  "tradeoff": {
+    "fact_id": "F9",
+    "text": "One tradeoff to know: paid emails Loopster finds are added to its shared database."
+  },
+  "first_name": "David Lehnert",
+  "company": "Wyngman Agency",
+  "sender": "Wijdan Timoor",
+  "date": "2026-12-03"
+}
