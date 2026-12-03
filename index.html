@@ -18,40 +18,40 @@
 <meta name="twitter:image" content="https://wijdan-fraxngtm.github.io/clay-vs-loopster/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700;800&family=TikTok+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/loopster-icon.svg" type="image/svg+xml">
 <style>
   :root {
-    --bg: #FAFAF7;
-    --ink: #111111;
-    --muted: #6B7280;
-    --line: #E5E7EB;
+    --bg: #F9F8F3;
+    --ink: #1C1A24;
+    --muted: #6E6B7E;
+    --line: #E7E5DD;
     --card: #FFFFFF;
-    --accent: #0F766E;
-    --accent-soft: #E6F2F1;
+    --accent: #ED410B;
+    --accent-soft: #FDE8DF;
+    --highlight: #FFD43B;
     --clay: #9CA3AF;
     --amber: #FFFBEB;
     --amber-line: #FDE68A;
-    --shadow: 0 1px 2px rgba(17, 17, 17, 0.05);
+    --shadow: 0 1px 2px rgba(28, 26, 36, 0.05);
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0; background: var(--bg); color: var(--ink);
-    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-family: "TikTok Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     font-size: 16px; line-height: 1.6;
   }
+  h1, h2, .bignum .v, .quote blockquote { font-family: "Geist", "TikTok Sans", "Inter", system-ui, sans-serif; }
   .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
   a { color: var(--accent); }
 
   /* Top bar */
   .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 0; }
-  .brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; min-width: 0; }
-  .brand .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .brand .role { color: var(--muted); font-weight: 500; }
-  .mono { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: #fff;
-          display: grid; place-items: center; font-size: 13px; font-weight: 700; letter-spacing: 0.03em;
-          -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .tag { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .brand { display: flex; align-items: center; min-width: 0; }
+  .brand img { height: 30px; width: auto; display: block; }
+  .tag { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .tag b { color: var(--ink); font-weight: 600; }
 
   /* Hero */
   .hero { padding: 36px 0 8px; }
@@ -131,7 +131,7 @@
 
   .cta { text-align: center; padding: 32px 24px; }
   .cta p { font-size: 17px; margin: 0 0 18px; }
-  .btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; padding: 13px 28px; border-radius: 10px; }
+  .btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; padding: 13px 28px; border-radius: 6px; }
   .btn:hover { filter: brightness(1.08); }
 
   footer { margin: 48px 0 0; padding: 20px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
@@ -166,8 +166,8 @@
 <body>
 <div class="wrap">
   <header class="topbar">
-    <div class="brand"><span class="mono" id="mono"></span><span class="name" id="brandname"></span><span class="sep">|</span><span class="role">GTM Engineering</span></div>
-    <div class="tag">Independent comparison</div>
+    <div class="brand"><img src="assets/loopster-logo.svg" alt="Loopster" width="142" height="31"></div>
+    <div class="tag">Prepared by <b id="brandname"></b></div>
   </header>
   <main id="app"><p class="notready">Loading report...</p></main>
 </div>
@@ -203,7 +203,6 @@
     F14: [HOME]
   };
 
-  document.getElementById("mono").textContent = CONFIG.initials;
   document.getElementById("brandname").textContent = CONFIG.name;
   var app = document.getElementById("app");
 
@@ -326,8 +325,8 @@
         h("div", { class: "barlabel" }, h("span", { text: "Loopster (range)" }), loopLbl),
         h("div", { class: "track" }, loopRange, loopPoint),
         h("div", { class: "legend" },
-          h("span", null, h("span", { class: "sw", style: "background:#E6F2F1;outline:1px dashed #0F766E" }), "Best case to worst case"),
-          h("span", null, h("span", { class: "sw", style: "background:#0F766E" }), "At your assumption"))),
+          h("span", null, h("span", { class: "sw", style: "background:#FDE8DF;outline:1px dashed #ED410B" }), "Best case to worst case"),
+          h("span", null, h("span", { class: "sw", style: "background:#ED410B" }), "At your assumption"))),
       h("p", { class: "note", text: "Clay Launch rates of $0.05 per data credit and $0.004 per action, as quoted on loopster.ai's Clay comparison, Dec 2026. Check clay.com/pricing for your plan." }),
       loopNote,
       h("div", { class: "fees" },
@@ -433,7 +432,7 @@
       booking ? h("a", { class: "btn", href: booking, target: "_blank", rel: "noopener", text: "Book 15 minutes" }) : null)));
 
     frag.appendChild(h("footer", null, h("p", { text:
-      "Independent comparison prepared by " + sender + ". Not an official Clay or Loopster document. No list was run for this report; figures are published rates and your own assumptions." })));
+      "Prepared by " + sender + " for Loopster. Not a Clay document. No list was run for this report; figures are published rates and your own assumptions." })));
 
     if (booking) {
       document.body.classList.add("has-sticky");
