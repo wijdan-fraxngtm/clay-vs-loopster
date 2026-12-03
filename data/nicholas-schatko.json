@@ -1,0 +1,45 @@
+{
+  "fixes": [
+    {
+      "fact_ids": [
+        "F1",
+        "F2"
+      ],
+      "how_loopster_handles_it": "Loopster runs on flat monthly plans (Launch $179, Scale $449, Unlimited $1,299) with free data from its own database of 750M+ contacts and 75M+ companies checked first on every lookup, so you are not paying markup for data it already has.",
+      "their_problem": "Not happy with Clay's price"
+    },
+    {
+      "fact_ids": [
+        "F4",
+        "F5"
+      ],
+      "how_loopster_handles_it": "When a paid lookup is needed, it draws from a dollar wallet instead of credits, funds do not expire, and each lookup shows its price before it runs so costs stay visible.",
+      "their_problem": "Looking for an opensource alternative to avoid Clay's cost structure"
+    },
+    {
+      "fact_ids": [
+        "F13",
+        "F6",
+        "F7"
+      ],
+      "how_loopster_handles_it": "Loopster's own comparison claims it costs 57% less than Clay on the typical lookup, and it still offers Loopgents, AI agents that research, qualify and write, plus an MCP and API for tools like Claude Code or Codex.",
+      "their_problem": "Wants something cost effective without giving up power"
+    }
+  ],
+  "headline": "Nick: You Were Not Happy With Clay's Price",
+  "next_step": "Want to run one of your real lists through Loopster to see the actual per row cost for yourself?",
+  "pain_type": "looking_for_alternative",
+  "scenario_label": "Example list of 1,000 rows. Change it with the slider.",
+  "scenario_rows": 1000,
+  "their_context": "Nick used Clay a few years ago and was not happy with the price, and is now asking if anyone has used OpenClay, an opensource alternative.",
+  "their_numbers": [],
+  "their_quote": "sucker for opensource alternatives",
+  "tradeoff": {
+    "fact_id": "F9",
+    "text": "One tradeoff worth knowing: paid emails Loopster finds get added to its shared database."
+  },
+  "first_name": "Nick Schatko",
+  "company": "Synapse Alpha",
+  "sender": "Wijdan Timoor",
+  "date": "2026-12-03"
+}
