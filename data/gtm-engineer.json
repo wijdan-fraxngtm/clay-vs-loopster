@@ -1,0 +1,42 @@
+{
+  "fixes": [
+    {
+      "fact_ids": [
+        "F5"
+      ],
+      "how_loopster_handles_it": "Every lookup shows its price before it runs, and each cell shows its cost and which vendor found it, so there are no surprises or hidden behavior to lose trust in.",
+      "their_problem": "Multiple friction points and moments where they lost trust in the tool"
+    },
+    {
+      "fact_ids": [
+        "F1",
+        "F2"
+      ],
+      "how_loopster_handles_it": "Flat monthly plans (Launch $179, Scale $449, Unlimited $1,299) with contact data from Loopster's own 750M+ contact database included free on every plan, making it simpler and more predictable for a whole team to use.",
+      "their_problem": "The tool wasn't a fit for the whole marketing team to work on comfortably"
+    },
+    {
+      "fact_ids": [
+        "F10"
+      ],
+      "how_loopster_handles_it": "Loopster works alongside Clay, so rows can move between them, making any transition or evaluation easier.",
+      "their_problem": "They ultimately decided to move to a different provider"
+    }
+  ],
+  "headline": "Ivan's Clay Experience: Trust Issues Led to a Switch",
+  "next_step": "Want to run one of your real lists through Loopster to see the actual pricing and vendor breakdown for your use case?",
+  "pain_type": "looking_for_alternative",
+  "scenario_label": "Example list of 1,000 rows. Change it with the slider.",
+  "scenario_rows": 1000,
+  "their_context": "After a year using Clay in a scaleup, Ivan hit multiple friction points and moments where the team lost trust in it, and found it wasn't a tool fit for the whole marketing team to work on comfortably.",
+  "their_numbers": [],
+  "their_quote": "move to a different provider",
+  "tradeoff": {
+    "fact_id": "F9",
+    "text": "One tradeoff to know: paid emails Loopster finds are added to its shared database."
+  },
+  "first_name": "Ivan E.",
+  "company": "Appsaavy",
+  "sender": "Wijdan Timoor",
+  "date": "2026-12-03"
+}
