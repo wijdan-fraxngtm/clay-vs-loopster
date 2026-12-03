@@ -37,9 +37,11 @@
     "fact_id": "F9",
     "text": "One tradeoff worth knowing: paid emails Loopster finds get added to its shared database."
   },
+  "mentioned_alternatives": [
+    "OpenClay"
+  ],
   "first_name": "Nick Schatko",
   "company": "Synapse Alpha",
   "sender": "Wijdan Timoor",
-  "date": "2026-12-03",
-  "mentioned_alternatives": []
+  "date": "2026-12-03"
 }
