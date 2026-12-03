@@ -1,0 +1,42 @@
+{
+  "fixes": [
+    {
+      "fact_ids": [
+        "F1"
+      ],
+      "how_loopster_handles_it": "Loopster runs on flat monthly plans, so a test campaign has a predictable cost from day one instead of an open-ended meter.",
+      "their_problem": "One test ate the whole budget before the project even scaled."
+    },
+    {
+      "fact_ids": [
+        "F4",
+        "F5"
+      ],
+      "how_loopster_handles_it": "Paid lookups draw from a dollar wallet, not credits, funds dont expire, and each lookup shows its price before it runs so cost is visible up front.",
+      "their_problem": "Tokens and credits have no ceiling, so nobody can estimate daily usage cost."
+    },
+    {
+      "fact_ids": [
+        "F2"
+      ],
+      "how_loopster_handles_it": "Contact data from Loopster's own database of 750M+ contacts and 75M+ companies is included free on every plan and checked first, so routine lookups dont hit paid usage at all.",
+      "their_problem": "What you pay rides on how much data is moving and how many automations fire in the background."
+    }
+  ],
+  "headline": "Vinny's Report: When One Test Burns the Whole Budget",
+  "next_step": "Want to run one of your real client lists through Loopster so you can see the actual per-row cost before you commit a budget to it?",
+  "pain_type": "budget_burned",
+  "scenario_label": "Example list of 1,000 rows. Change it with the slider.",
+  "scenario_rows": 1000,
+  "their_context": "A team stood up their AI outbound in Clay, ran one campaign to test it, and that one test used their entire project budget, with no ceiling on tokens and credits until they hit it.",
+  "their_numbers": [],
+  "their_quote": "the bill often hits before you ever scale",
+  "tradeoff": {
+    "fact_id": "F9",
+    "text": "One honest tradeoff: paid emails Loopster finds get added to its shared database, so your found data can help improve results for other users too."
+  },
+  "first_name": "Vinny Poliseno",
+  "company": "scaleMatters",
+  "sender": "Wijdan Timoor",
+  "date": "2026-12-03"
+}
