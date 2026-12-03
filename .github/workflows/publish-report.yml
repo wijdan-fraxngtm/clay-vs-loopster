@@ -1,0 +1,36 @@
+name: Publish report from Clay
+
+on:
+  repository_dispatch:
+    types: [publish-report]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # The payload is read from the event file inside the script and never echoed.
+      - name: Verify and write report
+        run: python scripts/publish_one.py
+
+      - name: Commit and push (retries when other reports push at the same time)
+        run: |
+          git config user.name "clay-report-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data status
+          if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
+          git commit -q -m "Publish report via Clay"
+          for i in $(seq 1 15); do
+            if git pull -q --rebase origin main && git push -q origin HEAD:main; then echo "Pushed"; exit 0; fi
+            sleep $((RANDOM % 10 + 3))
+          done
+          echo "Push failed after retries"; exit 1
