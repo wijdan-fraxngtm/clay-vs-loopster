@@ -2,29 +2,41 @@
   "headline": "Example report: what 5,000 enriched contacts would cost you in data",
   "pain_type": "credit_cost",
   "their_quote": "Our enrichment bill keeps climbing every month and I can't tell which columns are worth it.",
-  "their_context": "This is a made-up example so you can check the layout and the sliders. Sam is not a real person and Example Co is not a real company.",
-  "their_numbers": ["5,000 contacts a month", "3 enrichment columns"],
+  "their_numbers": [
+    "5,000 contacts a month",
+    "3 enrichment columns"
+  ],
   "scenario_rows": 5000,
   "scenario_label": "the 5,000 contacts a month you mentioned",
   "fixes": [
     {
       "their_problem": "Example problem one: the data bill grows with every row.",
       "how_loopster_handles_it": "Example answer. In a real report, Clay writes how Loopster handles this problem, and the source links below come from the fact ids.",
-      "fact_ids": ["F1"]
+      "fact_ids": [
+        "F1"
+      ]
     },
     {
       "their_problem": "Example problem two: hard to tell which columns are worth paying for.",
       "how_loopster_handles_it": "Example answer. In a real report, this card explains Loopster's approach, with a source.",
-      "fact_ids": ["F13"]
+      "fact_ids": [
+        "F13"
+      ]
     }
   ],
   "tradeoff": {
     "text": "Example tradeoff. In a real report, this names one thing Clay does better, with its source.",
-    "fact_ids": ["F14"]
+    "fact_ids": [
+      "F14"
+    ]
   },
   "next_step": "Example next step: send a sample of your list and we'll run it so you can see real numbers instead of assumptions.",
   "first_name": "Sam",
   "company": "Example Co",
   "sender": "Wijdan Timoor",
-  "date": "2026-12-03"
+  "date": "2026-12-03",
+  "mentioned_alternatives": [
+    "OpenClay",
+    "n8n"
+  ]
 }

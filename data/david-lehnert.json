@@ -30,7 +30,6 @@
   "pain_type": "actions_cost",
   "scenario_label": "Example list of 1,000 rows. Change it with the slider.",
   "scenario_rows": 1000,
-  "their_context": "David was one of the first 8 Clay experts worldwide and has used Clay since its early days, but found that over the past 1.5 years Clay's pricing path made it hard for power users to avoid spending a fortune, especially since you can burn through monthly credits with one table just by executing actions, even when bringing your own keys.",
   "their_numbers": [
     {
       "value": "8",
@@ -49,5 +48,6 @@
   "first_name": "David Lehnert",
   "company": "Wyngman Agency",
   "sender": "Wijdan Timoor",
-  "date": "2026-12-03"
+  "date": "2026-12-03",
+  "mentioned_alternatives": []
 }

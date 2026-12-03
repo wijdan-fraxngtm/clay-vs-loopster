@@ -28,7 +28,6 @@
   "pain_type": "budget_burned",
   "scenario_label": "Example list of 1,000 rows. Change it with the slider.",
   "scenario_rows": 1000,
-  "their_context": "A team stood up their AI outbound in Clay, ran one campaign to test it, and that one test used their entire project budget, with no ceiling on tokens and credits until they hit it.",
   "their_numbers": [],
   "their_quote": "the bill often hits before you ever scale",
   "tradeoff": {
@@ -38,5 +37,6 @@
   "first_name": "Vinny Poliseno",
   "company": "scaleMatters",
   "sender": "Wijdan Timoor",
-  "date": "2026-12-03"
+  "date": "2026-12-03",
+  "mentioned_alternatives": []
 }

@@ -29,7 +29,6 @@
   "pain_type": "looking_for_alternative",
   "scenario_label": "Example list of 1,000 rows. Change it with the slider.",
   "scenario_rows": 1000,
-  "their_context": "Stephen has spent considerable time working with Clay and Apollo.io, and is now experimenting with Deepline through Codex to build reusable, code-first GTM workflows.",
   "their_numbers": [],
   "their_quote": "excited about the alternatives entering this market",
   "tradeoff": {
@@ -39,5 +38,6 @@
   "first_name": "Stephen Stilwell",
   "company": "Safelite",
   "sender": "Wijdan Timoor",
-  "date": "2026-12-03"
+  "date": "2026-12-03",
+  "mentioned_alternatives": []
 }

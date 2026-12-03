@@ -31,7 +31,6 @@
   "pain_type": "looking_for_alternative",
   "scenario_label": "Example list of 1,000 rows. Change it with the slider.",
   "scenario_rows": 1000,
-  "their_context": "Nick used Clay a few years ago and was not happy with the price, and is now asking if anyone has used OpenClay, an opensource alternative.",
   "their_numbers": [],
   "their_quote": "sucker for opensource alternatives",
   "tradeoff": {
@@ -41,5 +40,6 @@
   "first_name": "Nick Schatko",
   "company": "Synapse Alpha",
   "sender": "Wijdan Timoor",
-  "date": "2026-12-03"
+  "date": "2026-12-03",
+  "mentioned_alternatives": []
 }

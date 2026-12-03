@@ -28,7 +28,6 @@
   "pain_type": "looking_for_alternative",
   "scenario_label": "Example list of 1,000 rows. Change it with the slider.",
   "scenario_rows": 1000,
-  "their_context": "After a year using Clay in a scaleup, Ivan hit multiple friction points and moments where the team lost trust in it, and found it wasn't a tool fit for the whole marketing team to work on comfortably.",
   "their_numbers": [],
   "their_quote": "move to a different provider",
   "tradeoff": {
@@ -38,5 +37,6 @@
   "first_name": "Ivan E.",
   "company": "Appsaavy",
   "sender": "Wijdan Timoor",
-  "date": "2026-12-03"
+  "date": "2026-12-03",
+  "mentioned_alternatives": []
 }

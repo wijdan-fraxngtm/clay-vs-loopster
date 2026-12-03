@@ -73,6 +73,16 @@ def verify(report, full_text):
         if report.get(f) in (None, "", []):
             reasons.append(f"missing field: {f}")
 
+    if "their_context" in report:
+        reasons.append("their_context still exists")
+
+    alts = report.get("mentioned_alternatives") or []
+    if not isinstance(alts, list):
+        alts = [alts]
+    for a in alts:
+        if str(a).strip() and norm(a) not in text_n:
+            reasons.append(f"mentioned_alternatives item not found in full_text: \"{a}\"")
+
     quote = report.get("their_quote")
     if quote and norm(quote) not in text_n:
         reasons.append(f"their_quote not found in full_text: \"{quote}\"")

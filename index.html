@@ -4,140 +4,187 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Clay vs Loopster</title>
+<title>Your Clay vs Loopster report</title>
+<meta name="description" content="A short Clay vs Loopster comparison for your situation">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your Clay vs Loopster report">
+<meta property="og:description" content="A short Clay vs Loopster comparison for your situation">
+<meta property="og:image" content="https://wijdan-fraxngtm.github.io/clay-vs-loopster/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Your Clay vs Loopster report">
+<meta name="twitter:description" content="A short Clay vs Loopster comparison for your situation">
+<meta name="twitter:image" content="https://wijdan-fraxngtm.github.io/clay-vs-loopster/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f7f7f5;
-    --card: #ffffff;
-    --ink: #1c1c1a;
-    --muted: #6b6b66;
-    --line: #e4e4df;
-    --accent: #2f5d50;
-    --accent-soft: #e6efeb;
-    --clay: #8a5a3c;
-    --clay-soft: #f3e9e2;
-    --chip: #fff4d6;
-    --chip-ink: #6a4f00;
+    --bg: #FAFAF7;
+    --ink: #111111;
+    --muted: #6B7280;
+    --line: #E5E7EB;
+    --card: #FFFFFF;
+    --accent: #0F766E;
+    --accent-soft: #E6F2F1;
+    --clay: #9CA3AF;
+    --amber: #FFFBEB;
+    --amber-line: #FDE68A;
+    --shadow: 0 1px 2px rgba(17, 17, 17, 0.05);
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
+    margin: 0; background: var(--bg); color: var(--ink);
     font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    font-size: 16px;
-    line-height: 1.6;
+    font-size: 16px; line-height: 1.6;
   }
-  main { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
-  h1 { font-size: 30px; line-height: 1.25; margin: 0 0 12px; letter-spacing: -0.01em; }
-  h2 { font-size: 20px; margin: 0 0 14px; letter-spacing: -0.005em; }
-  p { margin: 0 0 12px; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
   a { color: var(--accent); }
-  .meta { color: var(--muted); font-size: 15px; }
-  .meta .date { display: block; font-size: 14px; }
-  section { margin-top: 28px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
-  .quote {
-    border-left: 4px solid var(--accent);
-    background: var(--card);
-    padding: 18px 22px;
-    border-radius: 0 12px 12px 0;
-    font-size: 19px;
-    line-height: 1.5;
-    margin: 0;
-  }
-  .quote .lead { display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 6px; }
-  .context { color: var(--ink); }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-  .chip { background: var(--chip); color: var(--chip-ink); border-radius: 999px; padding: 4px 12px; font-size: 14px; font-weight: 600; }
-  .chip small { font-weight: 400; margin-left: 4px; }
 
-  .scenario { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
-  .barrow { margin-bottom: 18px; }
-  .barhead { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-weight: 600; margin-bottom: 6px; }
-  .barhead .val { font-variant-numeric: tabular-nums; }
-  .track { position: relative; height: 18px; background: #f0f0ec; border-radius: 6px; overflow: hidden; }
-  .fill { position: absolute; top: 0; left: 0; height: 100%; border-radius: 6px; transition: width 0.15s ease; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* Top bar */
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; min-width: 0; }
+  .brand .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand .role { color: var(--muted); font-weight: 500; }
+  .mono { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: #fff;
+          display: grid; place-items: center; font-size: 13px; font-weight: 700; letter-spacing: 0.03em;
+          -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tag { font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+  /* Hero */
+  .hero { padding: 36px 0 8px; }
+  h1 { font-size: 36px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 800; margin: 0 0 14px; }
+  .prepared { color: var(--muted); font-size: 15px; margin: 0; }
+  h2 { font-size: 20px; letter-spacing: -0.01em; margin: 0 0 16px; }
+  section { margin-top: 40px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 24px; box-shadow: var(--shadow); }
+
+  .quote { position: relative; padding: 28px 28px 28px 32px; overflow: hidden; }
+  .quote::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--accent);
+                   -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .quote .lead { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+  .quote blockquote { margin: 0; font-size: 22px; line-height: 1.45; font-weight: 500; letter-spacing: -0.01em; }
+  .mentioned { margin-top: 14px; font-size: 14px; color: var(--muted); }
+  .mentioned b { color: var(--ink); font-weight: 600; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .chip { background: var(--accent-soft); color: var(--accent); border-radius: 10px; padding: 8px 12px; font-size: 14px; font-weight: 700;
+          -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .chip small { display: block; font-weight: 500; color: var(--muted); font-size: 12px; max-width: 260px; line-height: 1.35; }
+
+  /* Cost */
+  .scenario { color: var(--muted); font-size: 14px; margin: -8px 0 20px; }
+  .bignums { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 22px; }
+  .bignum { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .bignum .k { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .bignum .v { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.2; margin-top: 4px; }
+  .bignum.loop .v { color: var(--accent); }
+  .bignum .sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .barrow { margin-bottom: 16px; }
+  .barlabel { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .barlabel span:last-child { font-variant-numeric: tabular-nums; color: var(--muted); }
+  .track { position: relative; height: 14px; background: #F1F1EE; border-radius: 999px; overflow: hidden; }
+  .fill { position: absolute; left: 0; top: 0; height: 100%; width: 0; border-radius: 999px;
+          transition: width 0.7s cubic-bezier(.2,.7,.2,1); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .fill.clay { background: var(--clay); }
-  .fill.range { background: var(--accent-soft); border: 1px dashed var(--accent); }
+  .fill.range { background: var(--accent-soft); outline: 1px dashed var(--accent); outline-offset: -1px; }
   .fill.point { background: var(--accent); }
-  .barnote { color: var(--muted); font-size: 13px; margin-top: 6px; }
-  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 6px; }
-  .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .fees { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
-  .fee { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
-  .fee b { display: block; font-size: 20px; }
-  .fee span { color: var(--muted); font-size: 13px; }
-  .small { font-size: 13px; color: var(--muted); }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: 0;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .note { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .fees { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .fees div { font-size: 13px; color: var(--muted); }
+  .fees b { display: block; font-size: 18px; color: var(--ink); }
 
-  .controls .ctl { margin-bottom: 18px; }
-  .controls label { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; font-size: 15px; }
-  .controls output { font-variant-numeric: tabular-nums; color: var(--accent); }
-  .controls input[type=range] { width: 100%; margin: 8px 0 2px; accent-color: var(--accent); }
-  .controls .hint { color: var(--muted); font-size: 13px; }
-  .rowsline { display: flex; gap: 10px; align-items: center; }
+  /* Controls */
+  .ctl { margin-bottom: 20px; }
+  .ctl label { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; font-size: 15px; }
+  .ctl output { color: var(--accent); font-variant-numeric: tabular-nums; }
+  .ctl input[type=range] { width: 100%; margin: 10px 0 4px; accent-color: var(--accent); }
+  .hint { color: var(--muted); font-size: 13px; }
+  .rowsline { display: flex; gap: 12px; align-items: center; }
   .rowsline input[type=range] { flex: 1; }
-  .rowsline input[type=number] { width: 110px; font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; }
-  button.reset { font: inherit; font-size: 14px; background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 6px 14px; cursor: pointer; color: var(--ink); }
-  button.reset:hover { border-color: var(--accent); }
+  .rowsline input[type=number] { width: 110px; font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  button.reset { font: inherit; font-size: 14px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 16px; cursor: pointer; color: var(--ink); }
+  button.reset:hover { border-color: var(--accent); color: var(--accent); }
 
-  .fix { margin-bottom: 12px; }
-  .fix .problem { font-weight: 700; margin-bottom: 6px; }
-  .sources { margin-top: 10px; font-size: 12px; color: var(--muted); }
+  /* Fixes */
+  .fixes { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .fixes.two { grid-template-columns: 1fr 1fr; }
+  .fix .badge { width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700;
+                display: grid; place-items: center; margin-bottom: 12px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .fix .problem { font-weight: 700; margin-bottom: 8px; line-height: 1.45; }
+  .fix .answer { color: #374151; font-size: 15px; }
+  .sources { margin-top: 12px; font-size: 12px; color: var(--muted); }
   .sources a { margin-right: 10px; white-space: nowrap; }
 
-  .method ul { padding-left: 20px; margin: 0 0 12px; }
-  .method li { margin-bottom: 6px; }
-  .method code { font-family: ui-monospace, Consolas, monospace; font-size: 13px; background: #f0f0ec; padding: 1px 5px; border-radius: 4px; }
+  .tradeoff { background: var(--amber); border-color: var(--amber-line); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tradeoff .lbl { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; color: #92400E; margin-bottom: 8px; }
 
-  .cta { text-align: center; }
-  .btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; padding: 12px 26px; border-radius: 10px; margin-top: 6px; }
-  .btn:hover { filter: brightness(1.1); }
+  .method ul { padding-left: 20px; margin: 0 0 14px; }
+  .method li { margin-bottom: 6px; font-size: 15px; }
+  .method p { font-size: 15px; margin: 0 0 12px; }
+  .method code { font-family: ui-monospace, Consolas, monospace; font-size: 13px; background: #F3F4F6; padding: 1px 6px; border-radius: 4px; }
 
-  footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
-  .notready { text-align: center; padding: 80px 16px; color: var(--muted); font-size: 18px; }
+  .cta { text-align: center; padding: 32px 24px; }
+  .cta p { font-size: 17px; margin: 0 0 18px; }
+  .btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; padding: 13px 28px; border-radius: 10px; }
+  .btn:hover { filter: brightness(1.08); }
 
-  @media (max-width: 560px) {
-    h1 { font-size: 24px; }
-    .quote { font-size: 17px; }
-    .card { padding: 18px; }
-    .fees { grid-template-columns: 1fr; }
+  footer { margin: 48px 0 0; padding: 20px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+  .sticky { display: none; }
+  .notready { text-align: center; padding: 100px 0; color: var(--muted); font-size: 18px; }
+
+  @media (max-width: 640px) {
+    h1 { font-size: 28px; }
+    .hero { padding-top: 20px; }
+    .quote blockquote { font-size: 19px; }
+    .card { padding: 20px; }
+    .bignums, .fees, .fixes.two { grid-template-columns: 1fr; }
+    .brand .role, .brand .sep { display: none; }
+    .sticky { display: block; position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+              background: rgba(250,250,247,0.96); border-top: 1px solid var(--line); z-index: 10; }
+    .sticky .btn { display: block; text-align: center; }
+    body.has-sticky footer { padding-bottom: 100px; }
+    .cta .btn { display: none; }
   }
 
   @media print {
-    body { background: #fff; font-size: 12pt; }
-    main { padding: 0; max-width: none; }
-    .card, .quote { break-inside: avoid; border-color: #ccc; }
-    section { break-inside: avoid; }
-    .no-print, button.reset, .controls input { display: none !important; }
-    .btn { background: none; color: var(--ink); padding: 0; border: none; }
-    .btn::after { content: " (" attr(href) ")"; font-weight: 400; font-size: 10pt; }
+    body { background: #fff; font-size: 11pt; }
+    .sticky, button.reset, .ctl input, .cta .btn { display: none !important; }
+    .card, section { break-inside: avoid; }
+    .card { box-shadow: none; }
+    .fill { transition: none; }
+    .cta::after { content: "Book: " attr(data-href); font-size: 10pt; }
     a { color: var(--ink); }
   }
 </style>
 </head>
 <body>
-<main id="app"><p class="notready">Loading report...</p></main>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand"><span class="mono" id="mono"></span><span class="name" id="brandname"></span><span class="sep">|</span><span class="role">GTM Engineering</span></div>
+    <div class="tag">Independent comparison</div>
+  </header>
+  <main id="app"><p class="notready">Loading report...</p></main>
+</div>
 
 <script>
 (function () {
   "use strict";
 
-  // Site settings. Change the booking link here.
+  // Brand and booking settings
   var CONFIG = {
+    name: "Wijdan Timoor",
+    initials: "WT",
     bookingUrl: "https://calendly.com/wijdan-fraxngtm/30min"
   };
 
-  // Published rates
-  var CLAY_CREDIT = 0.05;      // $ per data credit, Clay Launch
-  var CLAY_ACTION = 0.004;     // $ per action, Clay Launch
-  var VENDOR_ROW = 0.04;       // $ per row, example paid vendor price shown on loopster.ai
-  var CLAY_PLAN = 185;         // $ per month, Clay Launch
-  var LOOPSTER_PLAN = 179;     // $ per month, Loopster Launch
+  // Published rates (unchanged)
+  var CLAY_CREDIT = 0.05, CLAY_ACTION = 0.004, VENDOR_ROW = 0.04;
 
   var SOURCES = [
     "https://loopster.ai",
@@ -146,176 +193,146 @@
     "https://www.clay.com/pricing",
     "https://www.salesforge.ai/blog/loopster-ai-review"
   ];
-  var LOOPSTER_HOME = ["https://loopster.ai", "https://loopster.ai/pricing"];
+  var HOME = "https://loopster.ai", PRICING = "https://loopster.ai/pricing";
   var FACT_LINKS = {
-    F1: LOOPSTER_HOME, F2: LOOPSTER_HOME, F3: LOOPSTER_HOME, F4: LOOPSTER_HOME,
-    F5: LOOPSTER_HOME, F6: LOOPSTER_HOME, F7: LOOPSTER_HOME,
-    F8: LOOPSTER_HOME.concat(["https://www.salesforge.ai/blog/loopster-ai-review"]),
-    F9: LOOPSTER_HOME.concat(["https://www.salesforge.ai/blog/loopster-ai-review"]),
-    F10: LOOPSTER_HOME, F11: LOOPSTER_HOME, F12: LOOPSTER_HOME,
+    F1: [PRICING],
+    F2: [HOME, PRICING], F3: [HOME, PRICING], F4: [HOME, PRICING], F5: [HOME, PRICING],
+    F6: [HOME], F7: [HOME], F8: [PRICING], F9: [HOME, PRICING], F10: [HOME],
+    F11: [HOME, PRICING], F12: [HOME],
     F13: ["https://loopster.ai/vs/clay"],
-    F14: ["https://loopster.ai"]
+    F14: [HOME]
   };
 
+  document.getElementById("mono").textContent = CONFIG.initials;
+  document.getElementById("brandname").textContent = CONFIG.name;
   var app = document.getElementById("app");
 
-  // Safe element builder: data only ever goes in through textContent or validated attributes.
+  // Safe element builder: data goes in only through textContent or validated attributes.
   function h(tag, props) {
     var el = document.createElement(tag);
-    if (props) {
-      Object.keys(props).forEach(function (k) {
-        var v = props[k];
-        if (v === null || v === undefined) return;
-        if (k === "class") el.className = v;
-        else if (k === "text") el.textContent = String(v);
-        else if (k.indexOf("on") === 0) el.addEventListener(k.slice(2), v);
-        else el.setAttribute(k, String(v));
-      });
-    }
-    for (var i = 2; i < arguments.length; i++) append(el, arguments[i]);
+    if (props) Object.keys(props).forEach(function (k) {
+      var v = props[k];
+      if (v === null || v === undefined) return;
+      if (k === "class") el.className = v;
+      else if (k === "text") el.textContent = String(v);
+      else if (k.indexOf("on") === 0) el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, String(v));
+    });
+    for (var i = 2; i < arguments.length; i++) add(el, arguments[i]);
     return el;
   }
-  function append(el, kid) {
+  function add(el, kid) {
     if (kid === null || kid === undefined || kid === false) return;
-    if (Array.isArray(kid)) { kid.forEach(function (k) { append(el, k); }); return; }
-    if (typeof kid === "string" || typeof kid === "number") el.appendChild(document.createTextNode(String(kid)));
-    else el.appendChild(kid);
+    if (Array.isArray(kid)) { kid.forEach(function (k) { add(el, k); }); return; }
+    el.appendChild(typeof kid === "object" ? kid : document.createTextNode(String(kid)));
   }
   function safeUrl(u) {
-    try {
-      var url = new URL(String(u), location.href);
-      return (url.protocol === "https:" || url.protocol === "http:") ? url.href : null;
-    } catch (e) { return null; }
+    try { var url = new URL(String(u), location.href); return /^https?:$/.test(url.protocol) ? url.href : null; }
+    catch (e) { return null; }
   }
   function str(v) { return (v === null || v === undefined) ? "" : String(v).trim(); }
   function linkLabel(u) { return u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""); }
-
-  function notReady() {
-    document.title = "Report not ready";
-    app.textContent = "";
-    app.appendChild(h("p", { class: "notready", text: "This report isn't ready yet." }));
-  }
-
   function money(n) {
-    if (!isFinite(n)) n = 0;
-    if (n === 0) return "$0";
-    if (n >= 1000) return "$" + Math.round(n).toLocaleString("en-US");
-    return "$" + n.toFixed(2);
+    if (!isFinite(n) || n === 0) return "$0";
+    return n >= 1000 ? "$" + Math.round(n).toLocaleString("en-US") : "$" + n.toFixed(2);
   }
   function int(n) { return Math.round(n).toLocaleString("en-US"); }
-
+  function clamp(n, lo, hi) { n = Number(n); if (!isFinite(n)) n = lo; return Math.min(hi, Math.max(lo, n)); }
   function prettyDate(s) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str(s));
     if (!m) return str(s);
-    var months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-    return months[parseInt(m[2], 10) - 1] + " " + parseInt(m[3], 10) + ", " + m[1];
+    var M = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    return M[+m[2] - 1] + " " + (+m[3]) + ", " + m[1];
   }
-
-  function factIds(obj) {
-    if (!obj || typeof obj !== "object") return [];
+  function factIds(o) {
+    if (!o || typeof o !== "object") return [];
     var out = [];
     ["fact_ids", "facts", "fact_id", "fact", "source_ids", "sources"].forEach(function (k) {
-      var v = obj[k];
-      if (v === undefined || v === null) return;
+      var v = o[k]; if (v === undefined || v === null) return;
       (Array.isArray(v) ? v : String(v).split(/[\s,;]+/)).forEach(function (x) {
-        var id = str(x).toUpperCase();
-        if (/^F\d+$/.test(id) && out.indexOf(id) < 0) out.push(id);
+        var id = str(x).toUpperCase(); if (/^F\d+$/.test(id) && out.indexOf(id) < 0) out.push(id);
       });
     });
     return out;
   }
   function sourceLinks(ids) {
     var urls = [];
-    ids.forEach(function (id) {
-      (FACT_LINKS[id] || []).forEach(function (u) { if (urls.indexOf(u) < 0) urls.push(u); });
-    });
+    ids.forEach(function (id) { (FACT_LINKS[id] || []).forEach(function (u) { if (urls.indexOf(u) < 0) urls.push(u); }); });
     if (!urls.length) return null;
-    return h("div", { class: "sources" }, "Sources: ",
+    return h("div", { class: "sources" }, "Source: ",
       urls.map(function (u) { return h("a", { href: u, target: "_blank", rel: "noopener", text: linkLabel(u) }); }));
   }
-
-  function clamp(n, lo, hi) { n = Number(n); if (!isFinite(n)) n = lo; return Math.min(hi, Math.max(lo, n)); }
+  function setMeta(prop, val) {
+    var m = document.querySelector('meta[property="' + prop + '"]');
+    if (m) m.setAttribute("content", val);
+  }
+  function notReady() {
+    document.title = "Report not ready";
+    app.textContent = "";
+    app.appendChild(h("p", { class: "notready", text: "This report isn't ready yet." }));
+  }
 
   function render(d) {
-    var first = str(d.first_name);
-    var company = str(d.company);
-    var sender = str(d.sender);
-    var headline = str(d.headline) || "Clay vs Loopster";
+    var first = str(d.first_name), sender = str(d.sender) || CONFIG.name;
+    var headline = str(d.headline) || "Your Clay vs Loopster report";
     document.title = headline;
-
+    setMeta("og:title", headline);
+    var booking = safeUrl(d.booking_url) || safeUrl(CONFIG.bookingUrl);
     var frag = document.createDocumentFragment();
 
-    // 1. Headline
-    frag.appendChild(h("header", null,
+    // Hero
+    frag.appendChild(h("div", { class: "hero" },
       h("h1", { text: headline }),
-      h("p", { class: "meta" },
-        company ? "Prepared for " + first + " at " + company + " by " + sender
-                : "Prepared for " + first + " by " + sender,
-        h("span", { class: "date", text: prettyDate(d.date) }))
-    ));
+      h("p", { class: "prepared", text: "Prepared for " + first + " by " + sender + (str(d.date) ? " on " + prettyDate(d.date) : "") })));
 
-    // 2. Their quote
-    if (str(d.their_quote)) {
+    // Quote, alternatives, numbers
+    var alts = (Array.isArray(d.mentioned_alternatives) ? d.mentioned_alternatives : []).map(str).filter(Boolean);
+    var nums = (Array.isArray(d.their_numbers) ? d.their_numbers : (d.their_numbers ? [d.their_numbers] : []))
+      .filter(function (n) { return n !== null && n !== undefined && n !== ""; });
+    if (str(d.their_quote) || alts.length || nums.length) {
       frag.appendChild(h("section", null,
-        h("blockquote", { class: "quote" },
-          h("span", { class: "lead", text: "You said" }),
-          "“" + str(d.their_quote) + "”")));
-    }
-
-    // 3. Context
-    if (str(d.their_context)) {
-      frag.appendChild(h("section", null, h("p", { class: "context", text: str(d.their_context) })));
-    }
-
-    // 4. Numbers
-    var nums = Array.isArray(d.their_numbers) ? d.their_numbers : (d.their_numbers ? [d.their_numbers] : []);
-    nums = nums.filter(function (n) { return n !== null && n !== undefined && n !== ""; });
-    if (nums.length) {
-      frag.appendChild(h("section", null, h("div", { class: "chips" },
-        nums.map(function (n) {
+        str(d.their_quote) ? h("div", { class: "card quote" },
+          h("div", { class: "lead", text: "You said" }),
+          h("blockquote", { text: "“" + str(d.their_quote) + "”" }),
+          alts.length ? h("div", { class: "mentioned" }, "You mentioned: ", h("b", { text: alts.join(", ") })) : null) : null,
+        nums.length ? h("div", { class: "chips" }, nums.map(function (n) {
           if (typeof n === "object") {
-            return h("span", { class: "chip" }, str(n.value), str(n.label) ? h("small", { text: str(n.label) }) : null);
+            var cap = str(n.what_it_is || n.label);
+            return h("span", { class: "chip" }, str(n.value), cap ? h("small", { text: cap }) : null);
           }
           return h("span", { class: "chip", text: str(n) });
-        }))));
+        })) : null));
     }
 
-    // 5 and 6. Cost comparison with live assumptions
-    var defaults = {
-      rows: Math.round(clamp(d.scenario_rows || 1000, 100, 50000)),
-      credits: 1,
-      actions: 4,
-      share: 0
-    };
+    // Cost comparison (formulas, labels and ranges unchanged)
+    var defaults = { rows: Math.round(clamp(d.scenario_rows || 1000, 100, 50000)), credits: 1, actions: 4, share: 0 };
     var state = Object.assign({}, defaults);
-
-    var clayVal = h("span", { class: "val" });
-    var clayFill = h("div", { class: "fill clay" });
-    var loopVal = h("span", { class: "val" });
-    var loopRange = h("div", { class: "fill range" });
-    var loopPoint = h("div", { class: "fill point" });
-    var loopNote = h("div", { class: "barnote" });
-    var scenarioLine = h("p", { class: "scenario" });
+    var clayBig = h("div", { class: "v" }), loopBig = h("div", { class: "v" }), loopSub = h("div", { class: "sub" });
+    var clayFill = h("div", { class: "fill clay" }), loopRange = h("div", { class: "fill range" }), loopPoint = h("div", { class: "fill point" });
+    var clayLbl = h("span"), loopLbl = h("span");
+    var scenarioLine = h("p", { class: "scenario" }), loopNote = h("p", { class: "note" });
 
     frag.appendChild(h("section", null, h("div", { class: "card" },
       h("h2", { text: "Data cost for this list" }),
       scenarioLine,
+      h("div", { class: "bignums" },
+        h("div", { class: "bignum" }, h("div", { class: "k", text: "Clay estimate" }), clayBig, h("div", { class: "sub", text: "credits plus actions" })),
+        h("div", { class: "bignum loop" }, h("div", { class: "k", text: "Loopster range" }), loopBig, loopSub)),
       h("div", { class: "barrow" },
-        h("div", { class: "barhead" }, h("span", { text: "Clay (estimate)" }), clayVal),
-        h("div", { class: "track" }, clayFill),
-        h("div", { class: "barnote", text: "Clay Launch rates of $0.05 per data credit and $0.004 per action, as quoted on loopster.ai's Clay comparison, Dec 2026. Check clay.com/pricing for your plan." })),
+        h("div", { class: "barlabel" }, h("span", { text: "Clay (estimate)" }), clayLbl),
+        h("div", { class: "track" }, clayFill)),
       h("div", { class: "barrow" },
-        h("div", { class: "barhead" }, h("span", { text: "Loopster (range)" }), loopVal),
+        h("div", { class: "barlabel" }, h("span", { text: "Loopster (range)" }), loopLbl),
         h("div", { class: "track" }, loopRange, loopPoint),
         h("div", { class: "legend" },
-          h("span", null, h("span", { class: "swatch", style: "background:#e6efeb;border:1px dashed #2f5d50" }), "Best case to worst case"),
-          h("span", null, h("span", { class: "swatch", style: "background:#2f5d50" }), "At your assumption")),
-        loopNote),
+          h("span", null, h("span", { class: "sw", style: "background:#E6F2F1;outline:1px dashed #0F766E" }), "Best case to worst case"),
+          h("span", null, h("span", { class: "sw", style: "background:#0F766E" }), "At your assumption"))),
+      h("p", { class: "note", text: "Clay Launch rates of $0.05 per data credit and $0.004 per action, as quoted on loopster.ai's Clay comparison, Dec 2026. Check clay.com/pricing for your plan." }),
+      loopNote,
       h("div", { class: "fees" },
-        h("div", { class: "fee" }, h("span", { text: "Clay Launch plan fee" }), h("b", { text: "$185/month" })),
-        h("div", { class: "fee" }, h("span", { text: "Loopster Launch plan fee" }), h("b", { text: "$179/month" }))),
-      h("p", { class: "small", style: "margin-top:10px", text: "Plan fees are listed separately and are not included in the data costs above." })
-    )));
+        h("div", null, "Clay Launch plan fee", h("b", { text: "$185/month" })),
+        h("div", null, "Loopster Launch plan fee", h("b", { text: "$179/month" }))),
+      h("p", { class: "note", text: "Plan fees are listed separately and are not included in the data costs above." }))));
 
     // Controls
     var outRows = h("output"), outCredits = h("output"), outActions = h("output"), outShare = h("output");
@@ -324,14 +341,13 @@
     var creditsRange = h("input", { type: "range", min: 0.5, max: 5, step: 0.5, "aria-label": "Clay credits per row" });
     var actionsRange = h("input", { type: "range", min: 0, max: 10, step: 1, "aria-label": "Clay actions per row" });
     var shareRange = h("input", { type: "range", min: 0, max: 100, step: 5, "aria-label": "Share of contacts found in Loopster's free data" });
+    var ready = false;
 
     function sync() {
       rowsRange.value = state.rows; rowsNum.value = state.rows;
       creditsRange.value = state.credits; actionsRange.value = state.actions; shareRange.value = state.share;
-      outRows.textContent = int(state.rows);
-      outCredits.textContent = state.credits;
-      outActions.textContent = state.actions;
-      outShare.textContent = state.share + "%";
+      outRows.textContent = int(state.rows); outCredits.textContent = state.credits;
+      outActions.textContent = state.actions; outShare.textContent = state.share + "%";
       recalc();
     }
     function recalc() {
@@ -340,68 +356,58 @@
       var worst = r * VENDOR_ROW;
       var atSlider = r * (1 - state.share / 100) * VENDOR_ROW;
       var max = Math.max(clay, worst, 0.0001);
-      clayFill.style.width = (clay / max * 100) + "%";
-      loopRange.style.width = (worst / max * 100) + "%";
-      loopPoint.style.width = (atSlider / max * 100) + "%";
-      clayVal.textContent = money(clay);
-      loopVal.textContent = "$0 to " + money(worst);
-      scenarioLine.textContent = int(r) + " rows" + (str(d.scenario_label) && r === defaults.rows ? ", " + str(d.scenario_label) : "") + ".";
-      loopNote.textContent = "Best case $0: every contact is found in Loopster Data, which is free on every plan. "
+      if (ready) {
+        clayFill.style.width = (clay / max * 100) + "%";
+        loopRange.style.width = (worst / max * 100) + "%";
+        loopPoint.style.width = (atSlider / max * 100) + "%";
+      }
+      clayBig.textContent = money(clay); clayLbl.textContent = money(clay);
+      loopBig.textContent = "$0 to " + money(worst); loopLbl.textContent = "$0 to " + money(worst);
+      loopSub.textContent = money(atSlider) + " at " + state.share + "% found free";
+      scenarioLine.textContent = int(r) + " rows" + (str(d.scenario_label) && r === defaults.rows ? ". " + str(d.scenario_label) : ".");
+      loopNote.textContent = "Loopster best case $0: every contact is found in Loopster Data, which is free on every plan. "
         + "Worst case " + money(worst) + ": no contact is found in Loopster Data and every row goes to a paid vendor at the $0.04 per row example price shown on loopster.ai. "
         + "At your assumption of " + state.share + "% found free: " + money(atSlider) + ".";
     }
-
     rowsRange.addEventListener("input", function () { state.rows = Math.round(clamp(rowsRange.value, 100, 50000)); sync(); });
     rowsNum.addEventListener("change", function () { state.rows = Math.round(clamp(rowsNum.value, 100, 50000)); sync(); });
     creditsRange.addEventListener("input", function () { state.credits = clamp(creditsRange.value, 0.5, 5); sync(); });
     actionsRange.addEventListener("input", function () { state.actions = clamp(actionsRange.value, 0, 10); sync(); });
     shareRange.addEventListener("input", function () { state.share = clamp(shareRange.value, 0, 100); sync(); });
 
-    frag.appendChild(h("section", null, h("div", { class: "card controls" },
+    frag.appendChild(h("section", null, h("div", { class: "card" },
       h("h2", { text: "Change the assumptions" }),
-      h("div", { class: "ctl" },
-        h("label", null, "Rows", outRows),
-        h("div", { class: "rowsline" }, rowsRange, rowsNum),
-        str(d.scenario_label) ? h("div", { class: "hint", text: "Starting point: " + int(defaults.rows) + " rows, " + str(d.scenario_label) }) : null),
-      h("div", { class: "ctl" },
-        h("label", null, "Clay credits per row", outCredits),
-        creditsRange),
-      h("div", { class: "ctl" },
-        h("label", null, "Clay actions per row", outActions),
-        actionsRange),
-      h("div", { class: "ctl" },
-        h("label", null, "Share of contacts found in Loopster's free data", outShare),
-        shareRange,
+      h("div", { class: "ctl" }, h("label", null, "Rows", outRows), h("div", { class: "rowsline" }, rowsRange, rowsNum),
+        str(d.scenario_label) ? h("div", { class: "hint", text: "Starting point: " + int(defaults.rows) + " rows. " + str(d.scenario_label) }) : null),
+      h("div", { class: "ctl" }, h("label", null, "Clay credits per row", outCredits), creditsRange),
+      h("div", { class: "ctl" }, h("label", null, "Clay actions per row", outActions), actionsRange),
+      h("div", { class: "ctl" }, h("label", null, "Share of contacts found in Loopster's free data", outShare), shareRange,
         h("div", { class: "hint", text: "Loopster does not publish a find rate. Move this to test your own assumption, or ask us to run your real list." })),
-      h("button", { type: "button", class: "reset", text: "Reset to defaults",
-        onclick: function () { state = Object.assign({}, defaults); sync(); } })
-    )));
+      h("button", { type: "button", class: "reset", text: "Reset to defaults", onclick: function () { state = Object.assign({}, defaults); sync(); } }))));
 
-    // 7. Fixes
-    var fixes = Array.isArray(d.fixes) ? d.fixes : [];
+    // Fixes
+    var fixes = (Array.isArray(d.fixes) ? d.fixes : []).filter(function (f) { return f && typeof f === "object"; });
     if (fixes.length) {
       frag.appendChild(h("section", null,
         h("h2", { text: "What you raised, and how Loopster handles it" }),
-        fixes.map(function (f) {
-          if (!f || typeof f !== "object") return null;
-          return h("div", { class: "card fix" },
-            h("div", { class: "problem", text: str(f.their_problem) }),
-            h("div", { text: str(f.how_loopster_handles_it) }),
-            sourceLinks(factIds(f)));
-        })));
+        h("div", { class: "fixes" + (fixes.length === 2 || fixes.length === 4 ? " two" : "") },
+          fixes.map(function (f, i) {
+            return h("div", { class: "card fix" },
+              h("div", { class: "badge", text: String(i + 1) }),
+              h("div", { class: "problem", text: str(f.their_problem) }),
+              h("div", { class: "answer", text: str(f.how_loopster_handles_it) }),
+              sourceLinks(factIds(f)));
+          }))));
     }
 
-    // 8. Tradeoff
-    var t = d.tradeoff;
-    var tText = (t && typeof t === "object") ? str(t.text) : str(t);
+    // Tradeoff
+    var t = d.tradeoff, tText = (t && typeof t === "object") ? str(t.text) : str(t);
     if (tText) {
-      frag.appendChild(h("section", null, h("div", { class: "card" },
-        h("h2", { text: "One honest tradeoff" }),
-        h("p", { text: tText }),
-        sourceLinks(factIds(t)))));
+      frag.appendChild(h("section", null, h("div", { class: "card tradeoff" },
+        h("div", { class: "lbl", text: "One honest tradeoff" }), h("div", { text: tText }), sourceLinks(factIds(t)))));
     }
 
-    // 9. Method
+    // Method
     frag.appendChild(h("section", null, h("div", { class: "card method" },
       h("h2", { text: "How we calculated this" }),
       h("ul", null,
@@ -411,28 +417,34 @@
         h("li", null, "Loopster at your assumption = ", h("code", { text: "rows x (1 minus share found free) x $0.04" }), "."),
         h("li", null, "Plan fees are shown separately: Clay Launch $185/month, Loopster Launch $179/month.")),
       h("p", null, h("b", { text: "Loopster's own claims: " }),
-        "that Loopster Data is free on every plan, the $0.04 per row example vendor price, the Loopster Launch plan fee, and every statement in the fixes and tradeoff above that links to loopster.ai. These come from Loopster's website and have not been independently tested."),
+        "plan prices, that Loopster Data is free on every plan, the $0.04 per row example price, the 57% figure (Loopster's own Clay comparison), and every statement above that links to loopster.ai. These come from Loopster's website and have not been independently tested."),
+      h("p", null, h("b", { text: "Customer quotes: " }),
+        "any figure attributed to a Loopster customer, such as Prospeqt, is that customer's quote as shown on loopster.ai."),
       h("p", null, h("b", { text: "Clay figures: " }),
         "the $0.05 per credit and $0.004 per action Launch rates are as quoted on loopster.ai's Clay comparison. Check clay.com/pricing for your plan."),
-      h("p", null, h("b", { text: "Your words: " }),
-        "the quote and the highlighted numbers near the top come from what you wrote publicly. Statements tagged with a salesforge.ai link draw on a third party review of Loopster."),
-      h("p", { class: "small" }, "Sources: ",
-        SOURCES.map(function (u) { return h("a", { href: u, target: "_blank", rel: "noopener", text: linkLabel(u), style: "margin-right:10px;white-space:nowrap" }); }))
-    )));
+      h("p", null, h("b", { text: "Your words: " }), "the quote, the tools you mentioned and the highlighted numbers come from what you wrote publicly."),
+      h("p", { class: "sources" }, "Sources: ",
+        SOURCES.map(function (u) { return h("a", { href: u, target: "_blank", rel: "noopener", text: linkLabel(u) }); })))));
 
-    // 10. Next step
-    var booking = safeUrl(d.booking_url) || safeUrl(CONFIG.bookingUrl);
-    frag.appendChild(h("section", { class: "cta" }, h("div", { class: "card" },
+    // Next step
+    frag.appendChild(h("section", null, h("div", { class: "card cta", "data-href": booking || "" },
       str(d.next_step) ? h("p", { text: str(d.next_step) }) : null,
       booking ? h("a", { class: "btn", href: booking, target: "_blank", rel: "noopener", text: "Book 15 minutes" }) : null)));
 
-    // 11. Footer
     frag.appendChild(h("footer", null, h("p", { text:
       "Independent comparison prepared by " + sender + ". Not an official Clay or Loopster document. No list was run for this report; figures are published rates and your own assumptions." })));
+
+    if (booking) {
+      document.body.classList.add("has-sticky");
+      document.body.appendChild(h("div", { class: "sticky" },
+        h("a", { class: "btn", href: booking, target: "_blank", rel: "noopener", text: "Book 15 minutes" })));
+    }
 
     app.textContent = "";
     app.appendChild(frag);
     sync();
+    // Animate bars from 0 on load
+    requestAnimationFrame(function () { requestAnimationFrame(function () { ready = true; recalc(); }); });
   }
 
   var id = new URLSearchParams(location.search).get("id");

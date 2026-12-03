@@ -32,6 +32,23 @@ def report_id(linkedin_url):
     return rid if re.fullmatch(r"[a-z0-9][a-z0-9-]{0,80}", rid) else None
 
 
+# Fallback only, used when Clay's report_content has no mentioned_alternatives field.
+# Tight list of unambiguous tool names; the spelling from full_text is kept.
+KNOWN_TOOLS = ["OpenClay", "n8n", "Claude Code", "Codex", "Bitscale", "Freckle", "Apollo", "Zapier",
+               "ZoomInfo", "Lusha", "Cognism", "Persana", "Databar", "FullEnrich", "BetterContact",
+               "Prospeo", "Findymail", "LeadMagic", "Wiza", "Amplemarket", "PhantomBuster", "Clearbit",
+               "Unify", "Origami", "Airtable"]
+
+
+def detect_alternatives(text):
+    found = []
+    for t in KNOWN_TOOLS:
+        m = re.search(r"(?<![A-Za-z0-9])" + re.escape(t) + r"(?![A-Za-z0-9])", text or "", re.IGNORECASE)
+        if m and m.group(0).lower() not in [f.lower() for f in found]:
+            found.append(m.group(0))
+    return found
+
+
 def public_reason(r):
     # Keep the category, drop quoted content, so status files never repeat the prospect's text.
     return r.split(":")[0].split('"')[0].strip()
@@ -74,6 +91,9 @@ def main():
         return
 
     doc = dict(rep)
+    doc.pop("their_context", None)  # no longer used anywhere
+    if "mentioned_alternatives" not in doc:
+        doc["mentioned_alternatives"] = detect_alternatives(s("full_text"))
     doc.update({"first_name": s("first_name"), "company": s("company_name"),
                 "sender": CONFIG["sender"], "date": dt.date.today().isoformat()})
 
