@@ -6,7 +6,21 @@ One personalized comparison page per prospect, hosted on GitHub Pages.
 - A report: `https://wijdan-fraxngtm.github.io/clay-vs-loopster/?id={report_id}`
 - Example: https://wijdan-fraxngtm.github.io/clay-vs-loopster/?id=example
 
-## Publishing new reports next time
+## Publishing from Clay (HTTP API column)
+
+Each Clay row calls GitHub's `repository_dispatch` API. The workflow `.github/workflows/publish-report.yml` runs `scripts/publish_one.py`, which checks the row with `scripts/verify.py` and publishes it if it passes. Passing reports go live with no review step, usually within a minute.
+
+- **Method:** POST
+- **URL:** `https://api.github.com/repos/wijdan-fraxngtm/clay-vs-loopster/dispatches`
+- **Headers:** `Authorization: Bearer <fine-grained token>`, `Accept: application/vnd.github+json`, `X-GitHub-Api-Version: 2022-11-28`
+- **Body:** `{"event_type": "publish-report", "client_payload": {first_name, company_name, linkedin_url, full_text, verdict, confidence, report_content}}`
+- **Success:** HTTP 204 with an empty body.
+- **Token:** fine-grained personal access token, only this repo, permission Contents: Read and write.
+- **Report id:** the LinkedIn handle from linkedin_url, lowercased, with anything other than a to z, 0 to 9 and "-" turned into "-".
+- **Report link:** `https://wijdan-fraxngtm.github.io/clay-vs-loopster/?id={id}`
+- **Status:** `https://wijdan-fraxngtm.github.io/clay-vs-loopster/status/{id}.json` returns `published`, `skipped` or `failed` with reasons.
+
+## Publishing from a CSV export
 
 1. Export the table from Clay as CSV and save it as `input/clay_export.csv` (replace the old one).
 2. Open this folder in Claude Code and say **"publish reports"**.
