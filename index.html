@@ -99,6 +99,18 @@
   .fees div { font-size: 13px; color: var(--muted); }
   .fees b { display: block; font-size: 18px; color: var(--ink); }
 
+  /* Live result strip inside the assumptions card */
+  .live { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+          margin: -4px -8px 22px; padding: 12px 14px; background: #FFFFFF; border: 1px solid var(--line); border-radius: 10px;
+          box-shadow: 0 1px 2px rgba(28, 26, 36, 0.06); }
+  .live .k { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .live .v { font-family: "Geist", "TikTok Sans", "Inter", sans-serif; font-size: 20px; font-weight: 800; letter-spacing: -0.01em;
+             font-variant-numeric: tabular-nums; line-height: 1.25; transition: color 0.2s; }
+  .live .loop .v { color: var(--accent); }
+  .live .s { font-size: 12px; color: var(--muted); }
+  .live .v.flash { color: var(--accent); }
+  @media print { .live { display: none; } }
+
   /* Controls */
   .ctl { margin-bottom: 20px; }
   .ctl label { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; font-size: 15px; }
@@ -310,6 +322,8 @@
     var clayBig = h("div", { class: "v" }), loopBig = h("div", { class: "v" }), loopSub = h("div", { class: "sub" });
     var clayFill = h("div", { class: "fill clay" }), loopRange = h("div", { class: "fill range" }), loopPoint = h("div", { class: "fill point" });
     var clayLbl = h("span"), loopLbl = h("span");
+    var liveClay = h("div", { class: "v" }), liveLoop = h("div", { class: "v" });
+    var liveClaySub = h("div", { class: "s" }), liveLoopSub = h("div", { class: "s" });
     var scenarioLine = h("p", { class: "scenario" }), loopNote = h("p", { class: "note" });
 
     frag.appendChild(h("section", null, h("div", { class: "card" },
@@ -364,6 +378,13 @@
       clayBig.textContent = money(clay); clayLbl.textContent = money(clay);
       loopBig.textContent = "$0 to " + money(worst); loopLbl.textContent = "$0 to " + money(worst);
       loopSub.textContent = money(atSlider) + " at " + state.share + "% found free";
+      liveClay.textContent = money(clay);
+      liveClaySub.textContent = int(r) + " rows, " + state.credits + " credit" + (state.credits === 1 ? "" : "s") + " and " + state.actions + " action" + (state.actions === 1 ? "" : "s") + " per row";
+      liveLoop.textContent = "$0 to " + money(worst);
+      liveLoopSub.textContent = money(atSlider) + " at " + state.share + "% found free";
+      if (ready) [liveClay, liveLoop].forEach(function (el) {
+        el.classList.add("flash"); clearTimeout(el._t); el._t = setTimeout(function () { el.classList.remove("flash"); }, 250);
+      });
       scenarioLine.textContent = int(r) + " rows" + (str(d.scenario_label) && r === defaults.rows ? " · " + str(d.scenario_label) : "");
       loopNote.textContent = "Loopster best case $0: every contact is found in Loopster Data, which is free on every plan. "
         + "Worst case " + money(worst) + ": no contact is found in Loopster Data and every row goes to a paid vendor at the $0.04 per row example price shown on loopster.ai. "
@@ -377,6 +398,9 @@
 
     frag.appendChild(h("section", null, h("div", { class: "card" },
       h("h2", { text: "Change the assumptions" }),
+      h("div", { class: "live", "aria-live": "polite" },
+        h("div", null, h("div", { class: "k", text: "Clay estimate" }), liveClay, liveClaySub),
+        h("div", { class: "loop" }, h("div", { class: "k", text: "Loopster range" }), liveLoop, liveLoopSub)),
       h("div", { class: "ctl" }, h("label", null, "Rows", outRows), h("div", { class: "rowsline" }, rowsRange, rowsNum),
         str(d.scenario_label) ? h("div", { class: "hint", text: "Starting point: " + int(defaults.rows) + " rows · " + str(d.scenario_label) }) : null),
       h("div", { class: "ctl" }, h("label", null, "Clay credits per row", outCredits), creditsRange),
