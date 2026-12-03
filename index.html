@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Clay vs Loopster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f7f5;
+    --card: #ffffff;
+    --ink: #1c1c1a;
+    --muted: #6b6b66;
+    --line: #e4e4df;
+    --accent: #2f5d50;
+    --accent-soft: #e6efeb;
+    --clay: #8a5a3c;
+    --clay-soft: #f3e9e2;
+    --chip: #fff4d6;
+    --chip-ink: #6a4f00;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  h1 { font-size: 30px; line-height: 1.25; margin: 0 0 12px; letter-spacing: -0.01em; }
+  h2 { font-size: 20px; margin: 0 0 14px; letter-spacing: -0.005em; }
+  p { margin: 0 0 12px; }
+  a { color: var(--accent); }
+  .meta { color: var(--muted); font-size: 15px; }
+  .meta .date { display: block; font-size: 14px; }
+  section { margin-top: 28px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+  .quote {
+    border-left: 4px solid var(--accent);
+    background: var(--card);
+    padding: 18px 22px;
+    border-radius: 0 12px 12px 0;
+    font-size: 19px;
+    line-height: 1.5;
+    margin: 0;
+  }
+  .quote .lead { display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 6px; }
+  .context { color: var(--ink); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .chip { background: var(--chip); color: var(--chip-ink); border-radius: 999px; padding: 4px 12px; font-size: 14px; font-weight: 600; }
+  .chip small { font-weight: 400; margin-left: 4px; }
+
+  .scenario { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
+  .barrow { margin-bottom: 18px; }
+  .barhead { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-weight: 600; margin-bottom: 6px; }
+  .barhead .val { font-variant-numeric: tabular-nums; }
+  .track { position: relative; height: 18px; background: #f0f0ec; border-radius: 6px; overflow: hidden; }
+  .fill { position: absolute; top: 0; left: 0; height: 100%; border-radius: 6px; transition: width 0.15s ease; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .fill.clay { background: var(--clay); }
+  .fill.range { background: var(--accent-soft); border: 1px dashed var(--accent); }
+  .fill.point { background: var(--accent); }
+  .barnote { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .fees { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  .fee { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .fee b { display: block; font-size: 20px; }
+  .fee span { color: var(--muted); font-size: 13px; }
+  .small { font-size: 13px; color: var(--muted); }
+
+  .controls .ctl { margin-bottom: 18px; }
+  .controls label { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; font-size: 15px; }
+  .controls output { font-variant-numeric: tabular-nums; color: var(--accent); }
+  .controls input[type=range] { width: 100%; margin: 8px 0 2px; accent-color: var(--accent); }
+  .controls .hint { color: var(--muted); font-size: 13px; }
+  .rowsline { display: flex; gap: 10px; align-items: center; }
+  .rowsline input[type=range] { flex: 1; }
+  .rowsline input[type=number] { width: 110px; font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; }
+  button.reset { font: inherit; font-size: 14px; background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 6px 14px; cursor: pointer; color: var(--ink); }
+  button.reset:hover { border-color: var(--accent); }
+
+  .fix { margin-bottom: 12px; }
+  .fix .problem { font-weight: 700; margin-bottom: 6px; }
+  .sources { margin-top: 10px; font-size: 12px; color: var(--muted); }
+  .sources a { margin-right: 10px; white-space: nowrap; }
+
+  .method ul { padding-left: 20px; margin: 0 0 12px; }
+  .method li { margin-bottom: 6px; }
+  .method code { font-family: ui-monospace, Consolas, monospace; font-size: 13px; background: #f0f0ec; padding: 1px 5px; border-radius: 4px; }
+
+  .cta { text-align: center; }
+  .btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; padding: 12px 26px; border-radius: 10px; margin-top: 6px; }
+  .btn:hover { filter: brightness(1.1); }
+
+  footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+  .notready { text-align: center; padding: 80px 16px; color: var(--muted); font-size: 18px; }
+
+  @media (max-width: 560px) {
+    h1 { font-size: 24px; }
+    .quote { font-size: 17px; }
+    .card { padding: 18px; }
+    .fees { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    body { background: #fff; font-size: 12pt; }
+    main { padding: 0; max-width: none; }
+    .card, .quote { break-inside: avoid; border-color: #ccc; }
+    section { break-inside: avoid; }
+    .no-print, button.reset, .controls input { display: none !important; }
+    .btn { background: none; color: var(--ink); padding: 0; border: none; }
+    .btn::after { content: " (" attr(href) ")"; font-weight: 400; font-size: 10pt; }
+    a { color: var(--ink); }
+  }
+</style>
+</head>
+<body>
+<main id="app"><p class="notready">Loading report...</p></main>
+
+<script>
+(function () {
+  "use strict";
+
+  // Site settings. Change the booking link here.
+  var CONFIG = {
+    bookingUrl: "https://calendly.com/wijdan-fraxngtm/30min"
+  };
+
+  // Published rates
+  var CLAY_CREDIT = 0.05;      // $ per data credit, Clay Launch
+  var CLAY_ACTION = 0.004;     // $ per action, Clay Launch
+  var VENDOR_ROW = 0.04;       // $ per row, example paid vendor price shown on loopster.ai
+  var CLAY_PLAN = 185;         // $ per month, Clay Launch
+  var LOOPSTER_PLAN = 179;     // $ per month, Loopster Launch
+
+  var SOURCES = [
+    "https://loopster.ai",
+    "https://loopster.ai/pricing",
+    "https://loopster.ai/vs/clay",
+    "https://www.clay.com/pricing",
+    "https://www.salesforge.ai/blog/loopster-ai-review"
+  ];
+  var LOOPSTER_HOME = ["https://loopster.ai", "https://loopster.ai/pricing"];
+  var FACT_LINKS = {
+    F1: LOOPSTER_HOME, F2: LOOPSTER_HOME, F3: LOOPSTER_HOME, F4: LOOPSTER_HOME,
+    F5: LOOPSTER_HOME, F6: LOOPSTER_HOME, F7: LOOPSTER_HOME,
+    F8: LOOPSTER_HOME.concat(["https://www.salesforge.ai/blog/loopster-ai-review"]),
+    F9: LOOPSTER_HOME.concat(["https://www.salesforge.ai/blog/loopster-ai-review"]),
+    F10: LOOPSTER_HOME, F11: LOOPSTER_HOME, F12: LOOPSTER_HOME,
+    F13: ["https://loopster.ai/vs/clay"],
+    F14: ["https://loopster.ai"]
+  };
+
+  var app = document.getElementById("app");
+
+  // Safe element builder: data only ever goes in through textContent or validated attributes.
+  function h(tag, props) {
+    var el = document.createElement(tag);
+    if (props) {
+      Object.keys(props).forEach(function (k) {
+        var v = props[k];
+        if (v === null || v === undefined) return;
+        if (k === "class") el.className = v;
+        else if (k === "text") el.textContent = String(v);
+        else if (k.indexOf("on") === 0) el.addEventListener(k.slice(2), v);
+        else el.setAttribute(k, String(v));
+      });
+    }
+    for (var i = 2; i < arguments.length; i++) append(el, arguments[i]);
+    return el;
+  }
+  function append(el, kid) {
+    if (kid === null || kid === undefined || kid === false) return;
+    if (Array.isArray(kid)) { kid.forEach(function (k) { append(el, k); }); return; }
+    if (typeof kid === "string" || typeof kid === "number") el.appendChild(document.createTextNode(String(kid)));
+    else el.appendChild(kid);
+  }
+  function safeUrl(u) {
+    try {
+      var url = new URL(String(u), location.href);
+      return (url.protocol === "https:" || url.protocol === "http:") ? url.href : null;
+    } catch (e) { return null; }
+  }
+  function str(v) { return (v === null || v === undefined) ? "" : String(v).trim(); }
+  function linkLabel(u) { return u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""); }
+
+  function notReady() {
+    document.title = "Report not ready";
+    app.textContent = "";
+    app.appendChild(h("p", { class: "notready", text: "This report isn't ready yet." }));
+  }
+
+  function money(n) {
+    if (!isFinite(n)) n = 0;
+    if (n === 0) return "$0";
+    if (n >= 1000) return "$" + Math.round(n).toLocaleString("en-US");
+    return "$" + n.toFixed(2);
+  }
+  function int(n) { return Math.round(n).toLocaleString("en-US"); }
+
+  function prettyDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str(s));
+    if (!m) return str(s);
+    var months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    return months[parseInt(m[2], 10) - 1] + " " + parseInt(m[3], 10) + ", " + m[1];
+  }
+
+  function factIds(obj) {
+    if (!obj || typeof obj !== "object") return [];
+    var out = [];
+    ["fact_ids", "facts", "fact_id", "fact", "source_ids", "sources"].forEach(function (k) {
+      var v = obj[k];
+      if (v === undefined || v === null) return;
+      (Array.isArray(v) ? v : String(v).split(/[\s,;]+/)).forEach(function (x) {
+        var id = str(x).toUpperCase();
+        if (/^F\d+$/.test(id) && out.indexOf(id) < 0) out.push(id);
+      });
+    });
+    return out;
+  }
+  function sourceLinks(ids) {
+    var urls = [];
+    ids.forEach(function (id) {
+      (FACT_LINKS[id] || []).forEach(function (u) { if (urls.indexOf(u) < 0) urls.push(u); });
+    });
+    if (!urls.length) return null;
+    return h("div", { class: "sources" }, "Sources: ",
+      urls.map(function (u) { return h("a", { href: u, target: "_blank", rel: "noopener", text: linkLabel(u) }); }));
+  }
+
+  function clamp(n, lo, hi) { n = Number(n); if (!isFinite(n)) n = lo; return Math.min(hi, Math.max(lo, n)); }
+
+  function render(d) {
+    var first = str(d.first_name);
+    var company = str(d.company);
+    var sender = str(d.sender);
+    var headline = str(d.headline) || "Clay vs Loopster";
+    document.title = headline;
+
+    var frag = document.createDocumentFragment();
+
+    // 1. Headline
+    frag.appendChild(h("header", null,
+      h("h1", { text: headline }),
+      h("p", { class: "meta" },
+        company ? "Prepared for " + first + " at " + company + " by " + sender
+                : "Prepared for " + first + " by " + sender,
+        h("span", { class: "date", text: prettyDate(d.date) }))
+    ));
+
+    // 2. Their quote
+    if (str(d.their_quote)) {
+      frag.appendChild(h("section", null,
+        h("blockquote", { class: "quote" },
+          h("span", { class: "lead", text: "You said" }),
+          "“" + str(d.their_quote) + "”")));
+    }
+
+    // 3. Context
+    if (str(d.their_context)) {
+      frag.appendChild(h("section", null, h("p", { class: "context", text: str(d.their_context) })));
+    }
+
+    // 4. Numbers
+    var nums = Array.isArray(d.their_numbers) ? d.their_numbers : (d.their_numbers ? [d.their_numbers] : []);
+    nums = nums.filter(function (n) { return n !== null && n !== undefined && n !== ""; });
+    if (nums.length) {
+      frag.appendChild(h("section", null, h("div", { class: "chips" },
+        nums.map(function (n) {
+          if (typeof n === "object") {
+            return h("span", { class: "chip" }, str(n.value), str(n.label) ? h("small", { text: str(n.label) }) : null);
+          }
+          return h("span", { class: "chip", text: str(n) });
+        }))));
+    }
+
+    // 5 and 6. Cost comparison with live assumptions
+    var defaults = {
+      rows: Math.round(clamp(d.scenario_rows || 1000, 100, 50000)),
+      credits: 1,
+      actions: 4,
+      share: 0
+    };
+    var state = Object.assign({}, defaults);
+
+    var clayVal = h("span", { class: "val" });
+    var clayFill = h("div", { class: "fill clay" });
+    var loopVal = h("span", { class: "val" });
+    var loopRange = h("div", { class: "fill range" });
+    var loopPoint = h("div", { class: "fill point" });
+    var loopNote = h("div", { class: "barnote" });
+    var scenarioLine = h("p", { class: "scenario" });
+
+    frag.appendChild(h("section", null, h("div", { class: "card" },
+      h("h2", { text: "Data cost for this list" }),
+      scenarioLine,
+      h("div", { class: "barrow" },
+        h("div", { class: "barhead" }, h("span", { text: "Clay (estimate)" }), clayVal),
+        h("div", { class: "track" }, clayFill),
+        h("div", { class: "barnote", text: "Clay Launch rates of $0.05 per data credit and $0.004 per action, as quoted on loopster.ai's Clay comparison, Dec 2026. Check clay.com/pricing for your plan." })),
+      h("div", { class: "barrow" },
+        h("div", { class: "barhead" }, h("span", { text: "Loopster (range)" }), loopVal),
+        h("div", { class: "track" }, loopRange, loopPoint),
+        h("div", { class: "legend" },
+          h("span", null, h("span", { class: "swatch", style: "background:#e6efeb;border:1px dashed #2f5d50" }), "Best case to worst case"),
+          h("span", null, h("span", { class: "swatch", style: "background:#2f5d50" }), "At your assumption")),
+        loopNote),
+      h("div", { class: "fees" },
+        h("div", { class: "fee" }, h("span", { text: "Clay Launch plan fee" }), h("b", { text: "$185/month" })),
+        h("div", { class: "fee" }, h("span", { text: "Loopster Launch plan fee" }), h("b", { text: "$179/month" }))),
+      h("p", { class: "small", style: "margin-top:10px", text: "Plan fees are listed separately and are not included in the data costs above." })
+    )));
+
+    // Controls
+    var outRows = h("output"), outCredits = h("output"), outActions = h("output"), outShare = h("output");
+    var rowsRange = h("input", { type: "range", min: 100, max: 50000, step: 100, "aria-label": "Rows" });
+    var rowsNum = h("input", { type: "number", min: 100, max: 50000, step: 1, "aria-label": "Rows" });
+    var creditsRange = h("input", { type: "range", min: 0.5, max: 5, step: 0.5, "aria-label": "Clay credits per row" });
+    var actionsRange = h("input", { type: "range", min: 0, max: 10, step: 1, "aria-label": "Clay actions per row" });
+    var shareRange = h("input", { type: "range", min: 0, max: 100, step: 5, "aria-label": "Share of contacts found in Loopster's free data" });
+
+    function sync() {
+      rowsRange.value = state.rows; rowsNum.value = state.rows;
+      creditsRange.value = state.credits; actionsRange.value = state.actions; shareRange.value = state.share;
+      outRows.textContent = int(state.rows);
+      outCredits.textContent = state.credits;
+      outActions.textContent = state.actions;
+      outShare.textContent = state.share + "%";
+      recalc();
+    }
+    function recalc() {
+      var r = state.rows;
+      var clay = r * state.credits * CLAY_CREDIT + r * state.actions * CLAY_ACTION;
+      var worst = r * VENDOR_ROW;
+      var atSlider = r * (1 - state.share / 100) * VENDOR_ROW;
+      var max = Math.max(clay, worst, 0.0001);
+      clayFill.style.width = (clay / max * 100) + "%";
+      loopRange.style.width = (worst / max * 100) + "%";
+      loopPoint.style.width = (atSlider / max * 100) + "%";
+      clayVal.textContent = money(clay);
+      loopVal.textContent = "$0 to " + money(worst);
+      scenarioLine.textContent = int(r) + " rows" + (str(d.scenario_label) && r === defaults.rows ? ", " + str(d.scenario_label) : "") + ".";
+      loopNote.textContent = "Best case $0: every contact is found in Loopster Data, which is free on every plan. "
+        + "Worst case " + money(worst) + ": no contact is found in Loopster Data and every row goes to a paid vendor at the $0.04 per row example price shown on loopster.ai. "
+        + "At your assumption of " + state.share + "% found free: " + money(atSlider) + ".";
+    }
+
+    rowsRange.addEventListener("input", function () { state.rows = Math.round(clamp(rowsRange.value, 100, 50000)); sync(); });
+    rowsNum.addEventListener("change", function () { state.rows = Math.round(clamp(rowsNum.value, 100, 50000)); sync(); });
+    creditsRange.addEventListener("input", function () { state.credits = clamp(creditsRange.value, 0.5, 5); sync(); });
+    actionsRange.addEventListener("input", function () { state.actions = clamp(actionsRange.value, 0, 10); sync(); });
+    shareRange.addEventListener("input", function () { state.share = clamp(shareRange.value, 0, 100); sync(); });
+
+    frag.appendChild(h("section", null, h("div", { class: "card controls" },
+      h("h2", { text: "Change the assumptions" }),
+      h("div", { class: "ctl" },
+        h("label", null, "Rows", outRows),
+        h("div", { class: "rowsline" }, rowsRange, rowsNum),
+        str(d.scenario_label) ? h("div", { class: "hint", text: "Starting point: " + int(defaults.rows) + " rows, " + str(d.scenario_label) }) : null),
+      h("div", { class: "ctl" },
+        h("label", null, "Clay credits per row", outCredits),
+        creditsRange),
+      h("div", { class: "ctl" },
+        h("label", null, "Clay actions per row", outActions),
+        actionsRange),
+      h("div", { class: "ctl" },
+        h("label", null, "Share of contacts found in Loopster's free data", outShare),
+        shareRange,
+        h("div", { class: "hint", text: "Loopster does not publish a find rate. Move this to test your own assumption, or ask us to run your real list." })),
+      h("button", { type: "button", class: "reset", text: "Reset to defaults",
+        onclick: function () { state = Object.assign({}, defaults); sync(); } })
+    )));
+
+    // 7. Fixes
+    var fixes = Array.isArray(d.fixes) ? d.fixes : [];
+    if (fixes.length) {
+      frag.appendChild(h("section", null,
+        h("h2", { text: "What you raised, and how Loopster handles it" }),
+        fixes.map(function (f) {
+          if (!f || typeof f !== "object") return null;
+          return h("div", { class: "card fix" },
+            h("div", { class: "problem", text: str(f.their_problem) }),
+            h("div", { text: str(f.how_loopster_handles_it) }),
+            sourceLinks(factIds(f)));
+        })));
+    }
+
+    // 8. Tradeoff
+    var t = d.tradeoff;
+    var tText = (t && typeof t === "object") ? str(t.text) : str(t);
+    if (tText) {
+      frag.appendChild(h("section", null, h("div", { class: "card" },
+        h("h2", { text: "One honest tradeoff" }),
+        h("p", { text: tText }),
+        sourceLinks(factIds(t)))));
+    }
+
+    // 9. Method
+    frag.appendChild(h("section", null, h("div", { class: "card method" },
+      h("h2", { text: "How we calculated this" }),
+      h("ul", null,
+        h("li", null, "Clay estimate = ", h("code", { text: "rows x credits per row x $0.05 + rows x actions per row x $0.004" }), ". Defaults: 1 credit and 4 actions per row."),
+        h("li", null, "Loopster best case = ", h("code", { text: "$0" }), " in data cost, if every contact is found in Loopster Data."),
+        h("li", null, "Loopster worst case = ", h("code", { text: "rows x $0.04" }), ", if no contact is found in Loopster Data and every row goes to a paid vendor."),
+        h("li", null, "Loopster at your assumption = ", h("code", { text: "rows x (1 minus share found free) x $0.04" }), "."),
+        h("li", null, "Plan fees are shown separately: Clay Launch $185/month, Loopster Launch $179/month.")),
+      h("p", null, h("b", { text: "Loopster's own claims: " }),
+        "that Loopster Data is free on every plan, the $0.04 per row example vendor price, the Loopster Launch plan fee, and every statement in the fixes and tradeoff above that links to loopster.ai. These come from Loopster's website and have not been independently tested."),
+      h("p", null, h("b", { text: "Clay figures: " }),
+        "the $0.05 per credit and $0.004 per action Launch rates are as quoted on loopster.ai's Clay comparison. Check clay.com/pricing for your plan."),
+      h("p", null, h("b", { text: "Your words: " }),
+        "the quote and the highlighted numbers near the top come from what you wrote publicly. Statements tagged with a salesforge.ai link draw on a third party review of Loopster."),
+      h("p", { class: "small" }, "Sources: ",
+        SOURCES.map(function (u) { return h("a", { href: u, target: "_blank", rel: "noopener", text: linkLabel(u), style: "margin-right:10px;white-space:nowrap" }); }))
+    )));
+
+    // 10. Next step
+    var booking = safeUrl(d.booking_url) || safeUrl(CONFIG.bookingUrl);
+    frag.appendChild(h("section", { class: "cta" }, h("div", { class: "card" },
+      str(d.next_step) ? h("p", { text: str(d.next_step) }) : null,
+      booking ? h("a", { class: "btn", href: booking, target: "_blank", rel: "noopener", text: "Book 15 minutes" }) : null)));
+
+    // 11. Footer
+    frag.appendChild(h("footer", null, h("p", { text:
+      "Independent comparison prepared by " + sender + ". Not an official Clay or Loopster document. No list was run for this report; figures are published rates and your own assumptions." })));
+
+    app.textContent = "";
+    app.appendChild(frag);
+    sync();
+  }
+
+  var id = new URLSearchParams(location.search).get("id");
+  if (!id || !/^[a-z0-9][a-z0-9-]{0,80}$/.test(id)) { notReady(); return; }
+  fetch("data/" + id + ".json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error("missing"); return r.json(); })
+    .then(function (d) { if (!d || typeof d !== "object") throw new Error("bad"); render(d); })
+    .catch(notReady);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Raw Clay exports and local outputs never go public
+input/
+output/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
