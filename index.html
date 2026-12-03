@@ -227,7 +227,8 @@
     el.appendChild(typeof kid === "object" ? kid : document.createTextNode(String(kid)));
   }
   function safeUrl(u) {
-    try { var url = new URL(String(u), location.href); return /^https?:$/.test(url.protocol) ? url.href : null; }
+    if (u === null || u === undefined || !/^https?:\/\//i.test(String(u).trim())) return null;
+    try { var url = new URL(String(u).trim()); return /^https?:$/.test(url.protocol) ? url.href : null; }
     catch (e) { return null; }
   }
   function str(v) { return (v === null || v === undefined) ? "" : String(v).trim(); }
@@ -364,7 +365,7 @@
       clayBig.textContent = money(clay); clayLbl.textContent = money(clay);
       loopBig.textContent = "$0 to " + money(worst); loopLbl.textContent = "$0 to " + money(worst);
       loopSub.textContent = money(atSlider) + " at " + state.share + "% found free";
-      scenarioLine.textContent = int(r) + " rows" + (str(d.scenario_label) && r === defaults.rows ? ". " + str(d.scenario_label) : ".");
+      scenarioLine.textContent = int(r) + " rows" + (str(d.scenario_label) && r === defaults.rows ? " · " + str(d.scenario_label) : "");
       loopNote.textContent = "Loopster best case $0: every contact is found in Loopster Data, which is free on every plan. "
         + "Worst case " + money(worst) + ": no contact is found in Loopster Data and every row goes to a paid vendor at the $0.04 per row example price shown on loopster.ai. "
         + "At your assumption of " + state.share + "% found free: " + money(atSlider) + ".";
@@ -378,7 +379,7 @@
     frag.appendChild(h("section", null, h("div", { class: "card" },
       h("h2", { text: "Change the assumptions" }),
       h("div", { class: "ctl" }, h("label", null, "Rows", outRows), h("div", { class: "rowsline" }, rowsRange, rowsNum),
-        str(d.scenario_label) ? h("div", { class: "hint", text: "Starting point: " + int(defaults.rows) + " rows. " + str(d.scenario_label) }) : null),
+        str(d.scenario_label) ? h("div", { class: "hint", text: "Starting point: " + int(defaults.rows) + " rows · " + str(d.scenario_label) }) : null),
       h("div", { class: "ctl" }, h("label", null, "Clay credits per row", outCredits), creditsRange),
       h("div", { class: "ctl" }, h("label", null, "Clay actions per row", outActions), actionsRange),
       h("div", { class: "ctl" }, h("label", null, "Share of contacts found in Loopster's free data", outShare), shareRange,
